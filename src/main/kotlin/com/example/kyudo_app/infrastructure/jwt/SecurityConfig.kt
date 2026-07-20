@@ -24,7 +24,12 @@ class SecurityConfig(
             }
             .authorizeHttpRequests { auth ->
                 auth
-                    .requestMatchers("/auth/**", "/user/login", "/user/register").permitAll()
+                    .requestMatchers(
+                        "/api/auth/**",
+                        "/api/user/login",
+                        "/api/user/register",
+                        "/api/health"
+                    ).permitAll()
                     .anyRequest().authenticated()
             }
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter::class.java)

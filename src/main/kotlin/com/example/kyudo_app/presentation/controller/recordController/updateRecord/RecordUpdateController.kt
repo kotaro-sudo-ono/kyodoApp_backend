@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/record")
+@RequestMapping("/api/record")
 @CrossOrigin(origins = ["http://localhost:5173"])
 class RecordUpdateController(
     private val recordUpdateUseCase: RecordUpdateUseCase

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
 
 @RestController
-@RequestMapping("/record")
+@RequestMapping("/api/record")
 @CrossOrigin(origins = ["http://localhost:5173"])
 class RecordGetByDateController(
     private val recordGetByDateUseCase: RecordGetByDateUseCase

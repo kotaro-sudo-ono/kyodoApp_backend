@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/record")
+@RequestMapping("/api/record")
 @CrossOrigin(origins = ["http://localhost:5173"])
 class RecordMonthlySummaryController(
     private val recordMonthlySummaryUseCase: RecordMonthlySummaryUseCase
