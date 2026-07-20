@@ -17,7 +17,7 @@ class JwtAuthenticationFilter(
 ) : OncePerRequestFilter() {
 
     // JWT不要のパス
-    private val permitPaths = listOf("/auth/", "/user/login", "/user/register")
+    private val permitPaths = listOf("/api/auth/", "/api/user/login", "/api/user/register", "/api/health")
 
     override fun doFilterInternal(
         request: HttpServletRequest,
