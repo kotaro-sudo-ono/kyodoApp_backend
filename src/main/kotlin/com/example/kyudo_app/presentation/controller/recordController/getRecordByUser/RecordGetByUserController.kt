@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
@@ -16,8 +17,11 @@ class RecordGetByUserController(
 ) {
 
     @GetMapping("/user/{userId}")
-    fun getRecordsByUserId(@PathVariable userId: String): ResponseEntity<List<RecordGetByUserResponse>> {
-        val dtos = recordGetByUserUseCase.getRecordsByUserId(userId)
+    fun getRecordsByUserId(
+        @PathVariable userId: String,
+        @RequestParam(required = false) months: List<String>?
+    ): ResponseEntity<List<RecordGetByUserResponse>> {
+        val dtos = recordGetByUserUseCase.getRecordsByUserId(userId, months)
         return ResponseEntity.ok(dtos.map { RecordGetByUserResponse.from(it) })
     }
 }

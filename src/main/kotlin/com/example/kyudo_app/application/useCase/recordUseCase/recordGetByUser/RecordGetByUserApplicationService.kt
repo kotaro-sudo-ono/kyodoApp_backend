@@ -10,6 +10,6 @@ class RecordGetByUserApplicationService(
 ) : RecordGetByUserUseCase {
 
     @Transactional(readOnly = true)
-    override fun getRecordsByUserId(userId: String): List<RecordGetByUserDto> =
-        recordDomainService.getRecordsByUserId(userId).map { RecordGetByUserDto.from(it) }
+    override fun getRecordsByUserId(userId: String, months: List<String>?): List<RecordGetByUserDto> =
+        recordDomainService.getRecordsByUserId(userId, months).map { RecordGetByUserDto.from(it) }
 }
