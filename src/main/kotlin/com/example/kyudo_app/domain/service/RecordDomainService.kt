@@ -26,7 +26,22 @@ class RecordDomainService(
     }
 
     @Transactional(readOnly = true)
-    fun getRecordsByUserId(userId: String): List<Record> = recordRepository.findByUserId(userId)
+    fun getRecordsByUserId(userId: String, months: List<YearMonth>? = null): List<Record> {
+        if (months.isNullOrEmpty()) {
+            return recordRepository.findByUserId(userId)
+        }
+        val start = months.minOf { it.atDay(1) }.atStartOfDay()
+        val end = months.maxOf { it.atEndOfMonth() }.plusDays(1).atStartOfDay()
+        val monthSet = months.toSet()
+
+        return recordRepository.findByUserIdAndDateBetween(userId, start, end)
+            .filter { record -> record.practiceDate?.let { YearMonth.from(it) } in monthSet }
+    }
+
+    @Transactional(readOnly = true)
+    fun getRecordById(recordId: String, userId: String): Record? =
+        // 他人の記録は、存在しない場合と同じ扱いにする
+        recordRepository.findById(recordId)?.takeIf { it.user?.userId == userId }
 
     @Transactional(readOnly = true)
     fun getRecordsByDate(date: LocalDate): List<Record> = recordRepository.findByDate(date)
