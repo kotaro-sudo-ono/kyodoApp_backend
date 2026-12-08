@@ -39,7 +39,9 @@ class RecordDomainService(
     }
 
     @Transactional(readOnly = true)
-    fun getRecordById(recordId: String): Record? = recordRepository.findById(recordId)
+    fun getRecordById(recordId: String, userId: String): Record? =
+        // 他人の記録は、存在しない場合と同じ扱いにする
+        recordRepository.findById(recordId)?.takeIf { it.user?.userId == userId }
 
     @Transactional(readOnly = true)
     fun getRecordsByDate(date: LocalDate): List<Record> = recordRepository.findByDate(date)

@@ -11,6 +11,6 @@ class RecordGetByIdApplicationService(
 ) : RecordGetByIdUseCase {
 
     @Transactional(readOnly = true)
-    override fun getRecordById(recordId: String): RecordGetByUserDto? =
-        recordDomainService.getRecordById(recordId)?.let { RecordGetByUserDto.from(it) }
+    override fun getRecordById(recordId: String, userId: String): RecordGetByUserDto? =
+        recordDomainService.getRecordById(recordId, userId)?.let { RecordGetByUserDto.from(it) }
 }
