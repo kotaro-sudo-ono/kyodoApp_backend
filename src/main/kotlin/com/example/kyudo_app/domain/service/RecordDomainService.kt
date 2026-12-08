@@ -26,18 +26,16 @@ class RecordDomainService(
     }
 
     @Transactional(readOnly = true)
-    fun getRecordsByUserId(userId: String, months: List<String>? = null): List<Record> {
+    fun getRecordsByUserId(userId: String, months: List<YearMonth>? = null): List<Record> {
         if (months.isNullOrEmpty()) {
             return recordRepository.findByUserId(userId)
         }
-        val formatter = DateTimeFormatter.ofPattern("yyyy-MM")
-        val yearMonths = months.map { YearMonth.parse(it) }
-        val start = yearMonths.minOf { it.atDay(1) }.atStartOfDay()
-        val end = yearMonths.maxOf { it.atEndOfMonth() }.plusDays(1).atStartOfDay()
+        val start = months.minOf { it.atDay(1) }.atStartOfDay()
+        val end = months.maxOf { it.atEndOfMonth() }.plusDays(1).atStartOfDay()
         val monthSet = months.toSet()
 
         return recordRepository.findByUserIdAndDateBetween(userId, start, end)
-            .filter { record -> record.practiceDate?.toLocalDate()?.format(formatter) in monthSet }
+            .filter { record -> record.practiceDate?.let { YearMonth.from(it) } in monthSet }
     }
 
     @Transactional(readOnly = true)
